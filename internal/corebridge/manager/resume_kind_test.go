@@ -3,7 +3,7 @@ package manager
 import (
 	"testing"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/migration"
+	"github.com/Project-Sylos/Migration-Engine/pkg/migration"
 )
 
 func TestResumeKindTraversalSuspendedIsStartTraversal(t *testing.T) {

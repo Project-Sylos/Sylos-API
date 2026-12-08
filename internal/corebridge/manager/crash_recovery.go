@@ -4,7 +4,7 @@ import (
 	"context"
 	"strings"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/migration"
+	"github.com/Project-Sylos/Migration-Engine/pkg/migration"
 )
 
 // ReconcileOrphanedMigrations heals registry rows stuck in active phases with no live

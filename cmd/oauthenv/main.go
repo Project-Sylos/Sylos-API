@@ -7,10 +7,10 @@ import (
 	"os"
 	"strings"
 
-	"codeberg.org/Sylos/Sylos-API/pkg/oauthobscure"
+	"github.com/Project-Sylos/Sylos-API/pkg/oauthobscure"
 )
 
-const pkg = "codeberg.org/Sylos/Sylos-API/internal/oauthbuiltin"
+const pkg = "github.com/Project-Sylos/Sylos-API/internal/oauthbuiltin"
 
 func main() {
 	if len(os.Args) < 2 {

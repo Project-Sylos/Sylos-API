@@ -3,7 +3,7 @@ package users
 import (
 	"errors"
 
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge/apidb"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge/apidb"
 )
 
 func (s *Store) GetPreferencesJSON(id string) (string, error) {

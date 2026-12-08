@@ -4,7 +4,7 @@ import (
 	"errors"
 	"testing"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/migration"
+	"github.com/Project-Sylos/Migration-Engine/pkg/migration"
 )
 
 func TestRunPathReviewBatchReturnsBusy(t *testing.T) {

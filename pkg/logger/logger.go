@@ -4,7 +4,7 @@ import (
 	"os"
 	"time"
 
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge/apidb"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge/apidb"
 	"github.com/rs/zerolog"
 )
 

@@ -4,10 +4,10 @@ import (
 	"context"
 	"fmt"
 
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge"
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge/apidb"
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge/migrationfiles"
-	"codeberg.org/Sylos/Sylos-API/pkg/oauthcreds"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge/apidb"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge/migrationfiles"
+	"github.com/Project-Sylos/Sylos-API/pkg/oauthcreds"
 )
 
 // AdminActionResponse summarizes a destructive admin operation.

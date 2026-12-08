@@ -1,6 +1,6 @@
 # Sylos API
 
-Public REST layer for Sylos that sits between the browser UI (Sylos-UI / embedded Sylos binary) and the Migration Engine SDK. It authenticates UI requests, exposes filesystem browsing helpers, and orchestrates migrations by delegating to `codeberg.org/Sylos/Migration-Engine` and Sylos-FS adapters.
+Public REST layer for Sylos that sits between the browser UI (Sylos-UI / embedded Sylos binary) and the Migration Engine SDK. It authenticates UI requests, exposes filesystem browsing helpers, and orchestrates migrations by delegating to `github.com/Project-Sylos/Migration-Engine` and Sylos-FS adapters.
 
 **Migration Engine boundary:** almost all engine access goes through `pkg/migration` (`internal/corebridge`). Exceptions: `apidb` opens the DB via `pkg/db` (blank-imports `pkg/db/seal`), path-check target resolution uses `pkg/queue/gpl`, and metrics DTO mapping uses `pkg/convert`. Queue observe/worker/mode and scaling loop/profile internals are not API dependencies.
 

@@ -7,11 +7,11 @@ import (
 	"strings"
 	"time"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/scaling/loop"
-	"codeberg.org/Sylos/Migration-Engine/pkg/scaling/profile"
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge/apidb"
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge/roots"
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge/services"
+	"github.com/Project-Sylos/Migration-Engine/pkg/scaling/loop"
+	"github.com/Project-Sylos/Migration-Engine/pkg/scaling/profile"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge/apidb"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge/roots"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge/services"
 )
 
 const (

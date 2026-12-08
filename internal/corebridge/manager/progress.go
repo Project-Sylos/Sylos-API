@@ -4,7 +4,7 @@ import (
 	"context"
 	"strconv"
 
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge"
 )
 
 func (m *Manager) SubscribeProgress(ctx context.Context, id string) (<-chan corebridge.ProgressEvent, func(), error) {

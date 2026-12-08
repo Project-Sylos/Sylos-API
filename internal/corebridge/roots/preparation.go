@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/migration"
+	"github.com/Project-Sylos/Migration-Engine/pkg/migration"
 )
 
 // RootChildPlan is one child under a prepared parent (depth-1 or nested sparse forest).

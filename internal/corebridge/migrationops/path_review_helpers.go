@@ -4,8 +4,8 @@ import (
 	"errors"
 	"sort"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/migration"
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge"
+	"github.com/Project-Sylos/Migration-Engine/pkg/migration"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge"
 )
 
 type pathReviewOutcome struct {

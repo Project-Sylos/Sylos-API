@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"time"
 
-	"codeberg.org/Sylos/Sylos-FS/pkg/credentials"
+	"github.com/Project-Sylos/Sylos-FS/pkg/credentials"
 	badger "github.com/dgraph-io/badger/v4"
 )
 

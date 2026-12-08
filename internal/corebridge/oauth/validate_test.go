@@ -5,7 +5,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"codeberg.org/Sylos/Sylos-API/pkg/oauthcreds"
+	"github.com/Project-Sylos/Sylos-API/pkg/oauthcreds"
 )
 
 func TestValidateAppCredentials_invalidClient(t *testing.T) {

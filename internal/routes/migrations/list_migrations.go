@@ -4,9 +4,9 @@ import (
 	"net/http"
 	"strconv"
 
-	appauth "codeberg.org/Sylos/Sylos-API/internal/auth"
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge"
-	"codeberg.org/Sylos/Sylos-API/internal/routes/middleware"
+	appauth "github.com/Project-Sylos/Sylos-API/internal/auth"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge"
+	"github.com/Project-Sylos/Sylos-API/internal/routes/middleware"
 )
 
 func (h handler) list(ctx *middleware.Context) {

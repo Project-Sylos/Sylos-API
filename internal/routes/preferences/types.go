@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge/apidb"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge/apidb"
 )
 
 // Preferences represents the application preferences structure.

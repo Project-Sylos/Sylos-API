@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge/migrationfiles"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge/migrationfiles"
 )
 
 // DeleteMigrationResult is returned by the HTTP delete handler.

@@ -8,10 +8,10 @@ import (
 	"sync"
 	"time"
 
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge/apidb"
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge/oauth"
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge/services"
-	"codeberg.org/Sylos/Sylos-API/pkg/oauthcreds"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge/apidb"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge/oauth"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge/services"
+	"github.com/Project-Sylos/Sylos-API/pkg/oauthcreds"
 )
 
 const installConfigOAuthHealthScanMinutes = "oauth_health_scan_interval_minutes"

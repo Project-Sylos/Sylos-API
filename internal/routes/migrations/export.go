@@ -6,8 +6,8 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge/migrationfiles"
-	"codeberg.org/Sylos/Sylos-API/internal/routes/middleware"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge/migrationfiles"
+	"github.com/Project-Sylos/Sylos-API/internal/routes/middleware"
 )
 
 func (h handler) exportOps(ctx *middleware.Context) {

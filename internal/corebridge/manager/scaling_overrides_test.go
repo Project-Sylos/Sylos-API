@@ -3,8 +3,8 @@ package manager
 import (
 	"testing"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/scaling/profile"
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge/apidb"
+	"github.com/Project-Sylos/Migration-Engine/pkg/scaling/profile"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge/apidb"
 )
 
 func TestValidateWorkerCapModesBounds(t *testing.T) {

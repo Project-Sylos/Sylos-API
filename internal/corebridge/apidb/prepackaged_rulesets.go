@@ -1,7 +1,7 @@
 package apidb
 
 import (
-	"codeberg.org/Sylos/Migration-Engine/pkg/filter"
+	"github.com/Project-Sylos/Migration-Engine/pkg/filter"
 )
 
 const CreatedByPrepackaged = "prepackaged"

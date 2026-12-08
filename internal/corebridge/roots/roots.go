@@ -9,9 +9,9 @@ import (
 	"math/rand"
 	"time"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/migration"
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge/services"
-	fstypes "codeberg.org/Sylos/Sylos-FS/pkg/types"
+	"github.com/Project-Sylos/Migration-Engine/pkg/migration"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge/services"
+	fstypes "github.com/Project-Sylos/Sylos-FS/pkg/types"
 	"github.com/oklog/ulid/v2"
 	"github.com/rs/zerolog"
 )

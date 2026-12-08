@@ -1,11 +1,11 @@
 package migrations
 
 import (
-	appauth "codeberg.org/Sylos/Sylos-API/internal/auth"
-	"codeberg.org/Sylos/Migration-Engine/pkg/migration"
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge/migrationops"
-	preferencesroutes "codeberg.org/Sylos/Sylos-API/internal/routes/preferences"
-	"codeberg.org/Sylos/Sylos-API/internal/routes/middleware"
+	appauth "github.com/Project-Sylos/Sylos-API/internal/auth"
+	"github.com/Project-Sylos/Migration-Engine/pkg/migration"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge/migrationops"
+	preferencesroutes "github.com/Project-Sylos/Sylos-API/internal/routes/preferences"
+	"github.com/Project-Sylos/Sylos-API/internal/routes/middleware"
 )
 
 func (h handler) applyReviewQueryPrefs(ctx *middleware.Context, mig *migration.Migration) {

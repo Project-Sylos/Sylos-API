@@ -6,7 +6,7 @@ package migrationops
 import (
 	"testing"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/migration"
+	"github.com/Project-Sylos/Migration-Engine/pkg/migration"
 )
 
 func TestDiffItemToPathNodesDisplayPath(t *testing.T) {

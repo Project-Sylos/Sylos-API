@@ -6,11 +6,11 @@ import (
 	"fmt"
 	"strings"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/migration"
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge/services"
-	"codeberg.org/Sylos/Sylos-FS/pkg/cloud"
-	fslib "codeberg.org/Sylos/Sylos-FS/pkg/fs"
-	fstypes "codeberg.org/Sylos/Sylos-FS/pkg/types"
+	"github.com/Project-Sylos/Migration-Engine/pkg/migration"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge/services"
+	"github.com/Project-Sylos/Sylos-FS/pkg/cloud"
+	fslib "github.com/Project-Sylos/Sylos-FS/pkg/fs"
+	fstypes "github.com/Project-Sylos/Sylos-FS/pkg/types"
 )
 
 // persistFSCredentialBinding writes one side's binding after SetRoot.

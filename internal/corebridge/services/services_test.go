@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"codeberg.org/Sylos/Sylos-API/pkg/config"
+	"github.com/Project-Sylos/Sylos-API/pkg/config"
 )
 
 func TestLoadServicesRegistersDefaultSpectraWorlds(t *testing.T) {

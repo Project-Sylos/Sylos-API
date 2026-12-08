@@ -8,11 +8,11 @@ import (
 	"github.com/go-chi/chi/v5"
 	"github.com/rs/zerolog"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/filter"
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge"
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge/apidb"
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge/manager"
-	"codeberg.org/Sylos/Sylos-API/internal/routes/middleware"
+	"github.com/Project-Sylos/Migration-Engine/pkg/filter"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge/apidb"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge/manager"
+	"github.com/Project-Sylos/Sylos-API/internal/routes/middleware"
 )
 
 type handler struct {

@@ -4,8 +4,8 @@ import (
 	"encoding/json"
 	"net/http"
 
-	appauth "codeberg.org/Sylos/Sylos-API/internal/auth"
-	"codeberg.org/Sylos/Sylos-API/internal/routes/middleware"
+	appauth "github.com/Project-Sylos/Sylos-API/internal/auth"
+	"github.com/Project-Sylos/Sylos-API/internal/routes/middleware"
 )
 
 func (h handler) updatePreferences(ctx *middleware.Context, prefs Preferences) {

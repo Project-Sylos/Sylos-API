@@ -1,6 +1,6 @@
 package corebridge
 
-import fstypes "codeberg.org/Sylos/Sylos-FS/pkg/types"
+import fstypes "github.com/Project-Sylos/Sylos-FS/pkg/types"
 
 type ServiceType = fstypes.ServiceType
 

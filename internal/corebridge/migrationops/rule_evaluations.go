@@ -4,10 +4,10 @@ import (
 	"fmt"
 	"strings"
 
-	enginedb "codeberg.org/Sylos/Migration-Engine/pkg/db"
-	"codeberg.org/Sylos/Migration-Engine/pkg/migration"
-	"codeberg.org/Sylos/Migration-Engine/pkg/opsdb"
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge"
+	enginedb "github.com/Project-Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/migration"
+	"github.com/Project-Sylos/Migration-Engine/pkg/opsdb"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge"
 )
 
 type ruleExclusionRow struct {

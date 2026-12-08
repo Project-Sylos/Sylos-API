@@ -4,9 +4,9 @@ import (
 	"errors"
 	"net/http"
 
-	appauth "codeberg.org/Sylos/Sylos-API/internal/auth"
-	"codeberg.org/Sylos/Sylos-API/internal/auth/users"
-	"codeberg.org/Sylos/Sylos-API/internal/routes/middleware"
+	appauth "github.com/Project-Sylos/Sylos-API/internal/auth"
+	"github.com/Project-Sylos/Sylos-API/internal/auth/users"
+	"github.com/Project-Sylos/Sylos-API/internal/routes/middleware"
 )
 
 type changePasswordRequest struct {

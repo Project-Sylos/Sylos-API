@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge"
 )
 
 // GetDeleteSummary returns source path and delete status counts for the confirmation modal.

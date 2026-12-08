@@ -5,9 +5,9 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge"
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge/migrationops"
-	"codeberg.org/Sylos/Sylos-API/internal/routes/middleware"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge/migrationops"
+	"github.com/Project-Sylos/Sylos-API/internal/routes/middleware"
 )
 
 func (h handler) prepareSourceCleanup(ctx *middleware.Context, payload corebridge.PrepareSourceCleanupRequest) {

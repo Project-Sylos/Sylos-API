@@ -4,9 +4,9 @@ import (
 	"context"
 	"strings"
 
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge"
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge/services"
-	fstypes "codeberg.org/Sylos/Sylos-FS/pkg/types"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge/services"
+	fstypes "github.com/Project-Sylos/Sylos-FS/pkg/types"
 )
 
 func (m *Manager) ListSources(ctx context.Context) ([]corebridge.Source, error) {

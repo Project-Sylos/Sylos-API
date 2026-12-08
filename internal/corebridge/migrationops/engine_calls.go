@@ -9,11 +9,11 @@ import (
 	"strings"
 	"time"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/convert"
-	"codeberg.org/Sylos/Migration-Engine/pkg/db/stats"
-	"codeberg.org/Sylos/Migration-Engine/pkg/migration"
-	"codeberg.org/Sylos/Migration-Engine/pkg/opsdb"
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge"
+	"github.com/Project-Sylos/Migration-Engine/pkg/convert"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db/stats"
+	"github.com/Project-Sylos/Migration-Engine/pkg/migration"
+	"github.com/Project-Sylos/Migration-Engine/pkg/opsdb"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge"
 	"github.com/google/uuid"
 )
 

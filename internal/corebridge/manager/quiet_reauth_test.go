@@ -3,10 +3,10 @@ package manager
 import (
 	"testing"
 
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge/apidb"
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge/roots"
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge/services"
-	fstypes "codeberg.org/Sylos/Sylos-FS/pkg/types"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge/apidb"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge/roots"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge/services"
+	fstypes "github.com/Project-Sylos/Sylos-FS/pkg/types"
 	"github.com/rs/zerolog"
 )
 

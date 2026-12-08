@@ -3,7 +3,7 @@ package manager
 import (
 	"context"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/migration"
+	"github.com/Project-Sylos/Migration-Engine/pkg/migration"
 )
 
 // PathMigration loads a migration and syncs path-check providers from the root plan.

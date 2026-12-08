@@ -9,11 +9,11 @@ import (
 	"strings"
 	"time"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/filter"
-	"codeberg.org/Sylos/Migration-Engine/pkg/migration"
-	"codeberg.org/Sylos/Sylos-API/internal/auth"
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge"
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge/apidb"
+	"github.com/Project-Sylos/Migration-Engine/pkg/filter"
+	"github.com/Project-Sylos/Migration-Engine/pkg/migration"
+	"github.com/Project-Sylos/Sylos-API/internal/auth"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge/apidb"
 )
 
 const migrationRulesetFile = "ruleset.json"

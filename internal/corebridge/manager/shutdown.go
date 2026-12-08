@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/migration"
+	"github.com/Project-Sylos/Migration-Engine/pkg/migration"
 )
 
 // Shutdown stops all live migrations, waiting up to grace for soft suspend then force-canceling runs.

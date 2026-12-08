@@ -4,8 +4,8 @@ import (
 	"github.com/go-chi/chi/v5"
 	"github.com/rs/zerolog"
 
-	"codeberg.org/Sylos/Sylos-API/internal/auth/users"
-	"codeberg.org/Sylos/Sylos-API/internal/routes/middleware"
+	"github.com/Project-Sylos/Sylos-API/internal/auth/users"
+	"github.com/Project-Sylos/Sylos-API/internal/routes/middleware"
 )
 
 type handler struct {

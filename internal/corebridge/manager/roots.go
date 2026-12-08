@@ -7,10 +7,10 @@ import (
 	"path/filepath"
 	"strings"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/migration"
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge"
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge/migrationfiles"
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge/roots"
+	"github.com/Project-Sylos/Migration-Engine/pkg/migration"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge/migrationfiles"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge/roots"
 )
 
 func (m *Manager) SetRoot(ctx context.Context, req corebridge.SetRootRequest) (corebridge.SetRootResponse, error) {

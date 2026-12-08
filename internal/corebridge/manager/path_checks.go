@@ -3,8 +3,8 @@ package manager
 import (
 	"context"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/migration"
-	"codeberg.org/Sylos/Migration-Engine/pkg/queue/gpl"
+	"github.com/Project-Sylos/Migration-Engine/pkg/migration"
+	"github.com/Project-Sylos/Migration-Engine/pkg/queue/gpl"
 )
 
 // SyncPathCheckProviders copies source/destination provider IDs and path-check profile from the

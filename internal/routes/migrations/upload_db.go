@@ -7,8 +7,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge/migrationfiles"
-	"codeberg.org/Sylos/Sylos-API/internal/routes/middleware"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge/migrationfiles"
+	"github.com/Project-Sylos/Sylos-API/internal/routes/middleware"
 )
 
 // uploadDB handles POST /migrations/db/upload for Resume "upload ops folder".

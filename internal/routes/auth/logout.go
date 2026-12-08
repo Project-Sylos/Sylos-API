@@ -3,8 +3,8 @@ package auth
 import (
 	"net/http"
 
-	appauth "codeberg.org/Sylos/Sylos-API/internal/auth"
-	"codeberg.org/Sylos/Sylos-API/internal/routes/middleware"
+	appauth "github.com/Project-Sylos/Sylos-API/internal/auth"
+	"github.com/Project-Sylos/Sylos-API/internal/routes/middleware"
 )
 
 // logout ends the browser session only (audit + 204).

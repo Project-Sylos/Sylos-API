@@ -8,10 +8,10 @@ import (
 	"path/filepath"
 	"strings"
 
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge"
-	"codeberg.org/Sylos/Sylos-API/pkg/config"
-	fslib "codeberg.org/Sylos/Sylos-FS/pkg/fs"
-	fstypes "codeberg.org/Sylos/Sylos-FS/pkg/types"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge"
+	"github.com/Project-Sylos/Sylos-API/pkg/config"
+	fslib "github.com/Project-Sylos/Sylos-FS/pkg/fs"
+	fstypes "github.com/Project-Sylos/Sylos-FS/pkg/types"
 )
 
 // ServiceType and ServiceDefinition are Sylos-FS runtime types (single source of truth).

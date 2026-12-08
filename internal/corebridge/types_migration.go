@@ -3,7 +3,7 @@ package corebridge
 import (
 	"time"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/migration"
+	"github.com/Project-Sylos/Migration-Engine/pkg/migration"
 )
 
 type ServiceSelection struct {

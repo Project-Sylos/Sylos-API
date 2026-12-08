@@ -4,7 +4,7 @@ import (
 	"os"
 	"strings"
 
-	"codeberg.org/Sylos/Sylos-API/pkg/oauthobscure"
+	"github.com/Project-Sylos/Sylos-API/pkg/oauthobscure"
 )
 
 // ApplyObscuredEnvFile loads oauth.env + key and fills empty ldflag package vars.

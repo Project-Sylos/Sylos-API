@@ -5,7 +5,7 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
-	"codeberg.org/Sylos/Sylos-API/internal/routes/middleware"
+	"github.com/Project-Sylos/Sylos-API/internal/routes/middleware"
 )
 
 // bgTasks handles GET /api/migrations/{migrationID}/bgTasks

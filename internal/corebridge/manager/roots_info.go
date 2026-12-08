@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"strings"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/migration"
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge"
-	fstypes "codeberg.org/Sylos/Sylos-FS/pkg/types"
+	"github.com/Project-Sylos/Migration-Engine/pkg/migration"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge"
+	fstypes "github.com/Project-Sylos/Sylos-FS/pkg/types"
 )
 
 // rootInfoForRole builds a RootInfo from the persisted FS credential binding for a role,

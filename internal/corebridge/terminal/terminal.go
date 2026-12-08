@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"sync"
 
-	"codeberg.org/Sylos/Sylos-API/pkg/config"
+	"github.com/Project-Sylos/Sylos-API/pkg/config"
 	"github.com/rs/zerolog"
 )
 

@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"codeberg.org/Sylos/Sylos-API/pkg/oauthcreds"
-	"codeberg.org/Sylos/Sylos-FS/pkg/fs/msgraph"
+	"github.com/Project-Sylos/Sylos-API/pkg/oauthcreds"
+	"github.com/Project-Sylos/Sylos-FS/pkg/fs/msgraph"
 )
 
 type tokenErrorResponse struct {

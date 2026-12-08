@@ -3,10 +3,10 @@ package services
 import (
 	"net/http"
 
-	appauth "codeberg.org/Sylos/Sylos-API/internal/auth"
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge"
-	"codeberg.org/Sylos/Sylos-API/internal/routes/middleware"
-	"codeberg.org/Sylos/Sylos-API/internal/routes/preferences"
+	appauth "github.com/Project-Sylos/Sylos-API/internal/auth"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge"
+	"github.com/Project-Sylos/Sylos-API/internal/routes/middleware"
+	"github.com/Project-Sylos/Sylos-API/internal/routes/preferences"
 )
 
 func (h handler) listServices(ctx *middleware.Context) {

@@ -3,7 +3,7 @@ package corebridge
 import (
 	"fmt"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/filter"
+	"github.com/Project-Sylos/Migration-Engine/pkg/filter"
 )
 
 // ListChildrenDiffsRequest represents a request to list children diffs from migration database

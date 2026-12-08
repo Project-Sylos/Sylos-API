@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"strings"
 
-	"codeberg.org/Sylos/Sylos-FS/pkg/credentials"
+	"github.com/Project-Sylos/Sylos-FS/pkg/credentials"
 	"github.com/zalando/go-keyring"
 )
 

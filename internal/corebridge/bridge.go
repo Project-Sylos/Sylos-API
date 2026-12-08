@@ -4,7 +4,7 @@ import (
 	"context"
 	"errors"
 
-	fstypes "codeberg.org/Sylos/Sylos-FS/pkg/types"
+	fstypes "github.com/Project-Sylos/Sylos-FS/pkg/types"
 )
 
 var (

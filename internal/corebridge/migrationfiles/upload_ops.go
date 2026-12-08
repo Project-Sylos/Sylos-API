@@ -9,7 +9,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/opsdb"
+	"github.com/Project-Sylos/Migration-Engine/pkg/opsdb"
 	"github.com/rs/zerolog"
 )
 

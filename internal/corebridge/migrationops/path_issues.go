@@ -4,9 +4,9 @@ import (
 	"errors"
 	"fmt"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/migration"
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge"
-	"codeberg.org/Sylos/go-path-linter/pkg/issue"
+	"github.com/Project-Sylos/Migration-Engine/pkg/migration"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge"
+	"github.com/Project-Sylos/Go-Path-Linter/pkg/issue"
 )
 
 // ListPathIssues loads the naming-compatibility queue, including ignored warnings.

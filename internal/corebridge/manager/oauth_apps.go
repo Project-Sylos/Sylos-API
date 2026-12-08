@@ -6,9 +6,9 @@ import (
 	"strings"
 	"time"
 
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge/apidb"
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge/oauth"
-	"codeberg.org/Sylos/Sylos-API/pkg/oauthcreds"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge/apidb"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge/oauth"
+	"github.com/Project-Sylos/Sylos-API/pkg/oauthcreds"
 )
 
 // OAuthAppSummary is returned to the UI (no client secret).

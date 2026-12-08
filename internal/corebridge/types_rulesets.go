@@ -1,6 +1,6 @@
 package corebridge
 
-import "codeberg.org/Sylos/Migration-Engine/pkg/filter"
+import "github.com/Project-Sylos/Migration-Engine/pkg/filter"
 
 // RulesetSummary is list/detail metadata for a stored ruleset.
 type RulesetSummary struct {

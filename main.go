@@ -7,8 +7,8 @@ import (
 	"os/signal"
 	"syscall"
 
-	"codeberg.org/Sylos/Sylos-API/pkg/app"
-	"codeberg.org/Sylos/Sylos-API/pkg/config"
+	"github.com/Project-Sylos/Sylos-API/pkg/app"
+	"github.com/Project-Sylos/Sylos-API/pkg/config"
 )
 
 func main() {

@@ -8,14 +8,14 @@ import (
 	"testing"
 	"time"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/migration"
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge"
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge/apidb"
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge/roots"
-	"codeberg.org/Sylos/Sylos-API/internal/corebridge/services"
-	"codeberg.org/Sylos/Sylos-FS/pkg/credentials"
-	"codeberg.org/Sylos/Sylos-FS/pkg/fs/local"
-	fstypes "codeberg.org/Sylos/Sylos-FS/pkg/types"
+	"github.com/Project-Sylos/Migration-Engine/pkg/migration"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge/apidb"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge/roots"
+	"github.com/Project-Sylos/Sylos-API/internal/corebridge/services"
+	"github.com/Project-Sylos/Sylos-FS/pkg/credentials"
+	"github.com/Project-Sylos/Sylos-FS/pkg/fs/local"
+	fstypes "github.com/Project-Sylos/Sylos-FS/pkg/types"
 	"github.com/rs/zerolog"
 )
 
