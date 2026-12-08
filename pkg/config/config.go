@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-	"runtime"
 	"strings"
 	"time"
 )
@@ -15,7 +14,8 @@ const (
 	defaultWorkerCount       = 10
 	defaultMaxRetries        = 3
 	defaultCoordinatorLead   = 4
-	appDataDirName           = "org.sylos.app"
+	portableDataDirName      = "data"
+	dataDirEnvVar            = "SYLOS_DATA_DIR"
 	migrationDBStorageSubdir = "migration-dbs"
 )
 
@@ -92,9 +92,10 @@ type ProviderConfig struct {
 }
 
 // Load returns the baked-in product configuration and ensures data directories exist.
+// Data lives under <executable-dir>/data unless Runtime.DataDir or SYLOS_DATA_DIR is set.
 func Load() (Config, error) {
 	cfg := DefaultConfig()
-	if err := cfg.normalizeRuntime(); err != nil {
+	if err := cfg.NormalizeRuntime(); err != nil {
 		return Config{}, err
 	}
 	return cfg, nil
@@ -131,11 +132,16 @@ func DefaultConfig() Config {
 	}
 }
 
-func (c *Config) normalizeRuntime() error {
-	dataDir := c.Runtime.DataDir
+// NormalizeRuntime resolves data directories and fills zero-value runtime defaults.
+// Safe to call again after overriding Runtime.DataDir (for example from --data-dir).
+func (c *Config) NormalizeRuntime() error {
+	dataDir := strings.TrimSpace(c.Runtime.DataDir)
+	if dataDir == "" {
+		dataDir = strings.TrimSpace(os.Getenv(dataDirEnvVar))
+	}
 	if dataDir == "" {
 		var err error
-		dataDir, err = defaultAppDataDir()
+		dataDir, err = defaultPortableDataDir()
 		if err != nil {
 			return err
 		}
@@ -178,34 +184,17 @@ func (c *Config) normalizeRuntime() error {
 	return nil
 }
 
-func defaultAppDataDir() (string, error) {
-	switch runtime.GOOS {
-	case "windows":
-		base := os.Getenv("AppData")
-		if base == "" {
-			home, err := os.UserHomeDir()
-			if err != nil {
-				return "", fmt.Errorf("resolve home dir: %w", err)
-			}
-			base = filepath.Join(home, "AppData", "Roaming")
-		}
-		return filepath.Join(base, appDataDirName), nil
-	case "darwin":
-		home, err := os.UserHomeDir()
-		if err != nil {
-			return "", fmt.Errorf("resolve home dir: %w", err)
-		}
-		return filepath.Join(home, "Library", "Application Support", appDataDirName), nil
-	default:
-		if xdg := strings.TrimSpace(os.Getenv("XDG_DATA_HOME")); xdg != "" {
-			return filepath.Join(xdg, appDataDirName), nil
-		}
-		home, err := os.UserHomeDir()
-		if err != nil {
-			return "", fmt.Errorf("resolve home dir: %w", err)
-		}
-		return filepath.Join(home, ".local", "share", appDataDirName), nil
+// defaultPortableDataDir returns <dir-of-this-executable>/data so zip extracts
+// stay self-contained and do not reuse a machine-wide install store.
+func defaultPortableDataDir() (string, error) {
+	exe, err := os.Executable()
+	if err != nil {
+		return "", fmt.Errorf("resolve executable path: %w", err)
 	}
+	if resolved, err := filepath.EvalSymlinks(exe); err == nil {
+		exe = resolved
+	}
+	return filepath.Join(filepath.Dir(exe), portableDataDirName), nil
 }
 
 func (p ProvidersConfig) applyDefaults() {

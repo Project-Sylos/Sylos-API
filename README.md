@@ -10,7 +10,7 @@ Public REST layer for Sylos that sits between the browser UI (Sylos-UI / embedde
 
 - **Thin but explicit router**: Chi-based route tree with domain packages (`auth`, `users`, `services`, `providers`, `migrations`, `health`, …) so each concern lives in a focused module.
 - **Core bridge manager**: `internal/corebridge` translates REST requests into Migration Engine calls, handles adapter lifecycle (local, Spectra, cloud), and tracks run state.
-- **Baked-in defaults**: `pkg/config` hardcodes production defaults (port, OS app-data dirs, provider catalog, local FS). No YAML config file.
+- **Baked-in defaults**: `pkg/config` hardcodes production defaults (port, portable `<exe>/data` dir, provider catalog, local FS). No YAML config file.
 - **Structured logging + graceful shutdown**: Zerolog for consistent logging, plus proper signal handling so queue workers have time to drain.
 - **Local-first ergonomics**: Go toolchain matching `go.mod`, `make run/test/tidy`, and local `replace` directives for developing alongside Migration Engine, Sylos-FS, and Spectra.
 
@@ -32,7 +32,7 @@ Public REST layer for Sylos that sits between the browser UI (Sylos-UI / embedde
    ```bash
    make run
    ```
-   By default it listens on `http://localhost:8086` and stores data under the OS app-data directory. A working OS keyring is required.
+   By default it listens on `http://localhost:8086` and stores data under `<executable-dir>/data` (override with `SYLOS_DATA_DIR`). A working OS keyring is required.
 4. Run the usual sanity checks:
    ```bash
    make test
@@ -55,7 +55,7 @@ Sylos-UI / browser ──▶ Sylos API (this repo) ──▶ Migration Engine �
 ```
 
 - `main.go` / `pkg/app` wires configuration, logging, the core bridge manager, and the Chi router, then starts an HTTP server with graceful shutdown semantics.
-- `pkg/config` returns baked-in defaults, creates OS app-data and migration-dbs directories, and builds the service/provider catalog.
+- `pkg/config` returns baked-in defaults, creates the portable data and migration-dbs directories, and builds the service/provider catalog.
 - `internal/corebridge` is the translation layer:
   - **`Bridge`** interface and request/response types (`bridge.go`, `types_*.go`),
   - **`manager`** implements the bridge (roots, lifecycle, progress, uploads, providers),
@@ -74,7 +74,7 @@ Sylos-UI / browser ──▶ Sylos API (this repo) ──▶ Migration Engine �
 There is no `config.yaml`. [`pkg/config.Load`](pkg/config) returns baked-in production defaults:
 
 - HTTP port `8086` (Sylos launcher can override with `--port`)
-- Data under the OS app-data directory (`org.sylos.app`), with `migration-dbs/` underneath
+- Data under `<executable-dir>/data` (or `SYLOS_DATA_DIR` / Sylos `--data-dir`), with `migration-dbs/` underneath
 - Full cloud provider catalog enabled; local filesystem with empty root (unrestricted browse)
 - No Spectra connectors in the shipped catalog
 - Install master key from the OS keyring only (see [`docs/ENCRYPTION.md`](docs/ENCRYPTION.md))

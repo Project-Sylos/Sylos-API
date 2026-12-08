@@ -1,6 +1,7 @@
 package config
 
 import (
+	"os"
 	"path/filepath"
 	"testing"
 )
@@ -13,7 +14,7 @@ func TestNormalizeRuntimeKeepsMigrationsOutOfDataDir(t *testing.T) {
 		DataDir:               dataDir,
 		MigrationDBStorageDir: dataDir,
 	}}
-	if err := cfg.normalizeRuntime(); err != nil {
+	if err := cfg.NormalizeRuntime(); err != nil {
 		t.Fatal(err)
 	}
 
@@ -26,15 +27,52 @@ func TestNormalizeRuntimeKeepsMigrationsOutOfDataDir(t *testing.T) {
 	}
 }
 
-func TestLoadCreatesAppDataDirs(t *testing.T) {
+func TestNormalizeRuntimeUsesEnvDataDir(t *testing.T) {
+	dataDir := t.TempDir()
+	t.Setenv(dataDirEnvVar, dataDir)
+
+	cfg := DefaultConfig()
+	if err := cfg.NormalizeRuntime(); err != nil {
+		t.Fatal(err)
+	}
+	if cfg.Runtime.DataDir != dataDir {
+		t.Fatalf("DataDir=%q want %q", cfg.Runtime.DataDir, dataDir)
+	}
+}
+
+func TestDefaultPortableDataDirBesideExecutable(t *testing.T) {
 	t.Parallel()
+
+	got, err := defaultPortableDataDir()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if filepath.Base(got) != portableDataDirName {
+		t.Fatalf("portable data dir base=%q want %q (full=%q)", filepath.Base(got), portableDataDirName, got)
+	}
+	exe, err := os.Executable()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resolved, err := filepath.EvalSymlinks(exe); err == nil {
+		exe = resolved
+	}
+	want := filepath.Join(filepath.Dir(exe), portableDataDirName)
+	if got != want {
+		t.Fatalf("portable data dir=%q want %q", got, want)
+	}
+}
+
+func TestLoadCreatesPortableDataDirs(t *testing.T) {
+	dataDir := t.TempDir()
+	t.Setenv(dataDirEnvVar, dataDir)
 
 	cfg, err := Load()
 	if err != nil {
 		t.Fatal(err)
 	}
-	if cfg.Runtime.DataDir == "" {
-		t.Fatal("empty DataDir")
+	if cfg.Runtime.DataDir != dataDir {
+		t.Fatalf("DataDir=%q want %q", cfg.Runtime.DataDir, dataDir)
 	}
 	if filepath.Base(cfg.Runtime.MigrationDBStorageDir) != migrationDBStorageSubdir {
 		t.Fatalf("MigrationDBStorageDir=%q", cfg.Runtime.MigrationDBStorageDir)
