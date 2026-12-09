@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
+	"github.com/oklog/ulid/v2"
 )
 
 type ctxKey string
@@ -31,6 +32,7 @@ type Manager struct {
 	secret         []byte
 	ttl            time.Duration
 	allowAnonymous bool
+	Sessions       *SessionRegistry
 }
 
 type Config struct {
@@ -52,6 +54,7 @@ func NewManager(cfg Config) (*Manager, error) {
 		secret:         []byte(cfg.Secret),
 		ttl:            cfg.TTL,
 		allowAnonymous: cfg.AllowAnonymous,
+		Sessions:       NewSessionRegistry(),
 	}, nil
 }
 
@@ -60,18 +63,33 @@ func (m *Manager) GenerateTokenWithTTL(subject string, roles []string, ttl time.
 		ttl = m.ttl
 	}
 	now := time.Now().UTC()
+	expires := now.Add(ttl)
+	jti := ulid.Make().String()
 	claims := Claims{
 		Subject: subject,
 		Roles:   roles,
 		RegisteredClaims: jwt.RegisteredClaims{
+			ID:        jti,
 			Subject:   subject,
 			IssuedAt:  jwt.NewNumericDate(now),
-			ExpiresAt: jwt.NewNumericDate(now.Add(ttl)),
+			ExpiresAt: jwt.NewNumericDate(expires),
 		},
 	}
 
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
-	return token.SignedString(m.secret)
+	signed, err := token.SignedString(m.secret)
+	if err != nil {
+		return "", err
+	}
+	if m.Sessions != nil {
+		m.Sessions.Register(Session{
+			JTI:       jti,
+			UserID:    subject,
+			Roles:     append([]string(nil), roles...),
+			ExpiresAt: expires,
+		})
+	}
+	return signed, nil
 }
 
 func (m *Manager) ValidateToken(tokenString string) (*Claims, error) {

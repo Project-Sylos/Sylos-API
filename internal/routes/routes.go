@@ -28,12 +28,13 @@ import (
 )
 
 type Dependencies struct {
-	Logger      zerolog.Logger
-	Manager     *manager.Manager
-	AuthManager *auth.Manager
-	Middleware  *middlewarepkg.Middleware
-	DataDir     string
-	UserStore   *users.Store
+	Logger          zerolog.Logger
+	Manager         *manager.Manager
+	AuthManager     *auth.Manager
+	Middleware      *middlewarepkg.Middleware
+	DataDir         string
+	UserStore       *users.Store
+	RequestShutdown func()
 }
 
 func New(deps Dependencies) chi.Router {
@@ -64,7 +65,11 @@ func New(deps Dependencies) chi.Router {
 	apiRouter.Use(deps.AuthManager.Middleware)
 
 	healthroutes.Register(apiRouter)
-	authroutes.RegisterProtected(apiRouter, deps.Logger, deps.UserStore, mw)
+	var sessions *auth.SessionRegistry
+	if deps.AuthManager != nil {
+		sessions = deps.AuthManager.Sessions
+	}
+	authroutes.RegisterProtected(apiRouter, deps.Logger, deps.UserStore, mw, sessions, deps.RequestShutdown)
 	usersroutes.Register(apiRouter, deps.Logger, deps.UserStore, mw)
 	serviceroutes.Register(apiRouter, deps.Logger, deps.Manager, deps.UserStore, mw)
 	providerroutes.Register(apiRouter, deps.Logger, deps.Manager, mw)

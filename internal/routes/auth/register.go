@@ -10,9 +10,11 @@ import (
 )
 
 type handler struct {
-	logger    zerolog.Logger
-	manager   *appauth.Manager
-	userStore *users.Store
+	logger          zerolog.Logger
+	manager         *appauth.Manager
+	userStore       *users.Store
+	sessions        *appauth.SessionRegistry
+	requestShutdown func()
 }
 
 // Register mounts authentication routes that do not require prior credentials.
@@ -22,11 +24,23 @@ func Register(router chi.Router, logger zerolog.Logger, manager *appauth.Manager
 	router.Post("/api/public/recover-password", middleware.JSON(mw, h.recoverPassword))
 }
 
-func RegisterProtected(router chi.Router, logger zerolog.Logger, userStore *users.Store, mw *middleware.Middleware) {
-	h := handler{logger: logger, userStore: userStore}
+func RegisterProtected(
+	router chi.Router,
+	logger zerolog.Logger,
+	userStore *users.Store,
+	mw *middleware.Middleware,
+	sessions *appauth.SessionRegistry,
+	requestShutdown func(),
+) {
+	h := handler{
+		logger:          logger,
+		userStore:       userStore,
+		sessions:        sessions,
+		requestShutdown: requestShutdown,
+	}
 	session := NewSessionHandler(userStore)
 	router.Get("/auth/me", middleware.NoBody(mw, session.Me))
-	router.Post("/auth/logout", middleware.NoBody(mw, h.logout))
+	router.Post("/auth/logout", middleware.JSON(mw, h.logout))
 	router.Post("/auth/change-password", middleware.JSON(mw, h.changePassword))
 	router.Get("/auth/recovery-code/status", middleware.NoBody(mw, h.recoveryCodeStatus))
 	router.Post("/auth/recovery-code/regenerate", middleware.NoBody(mw, h.regenerateRecoveryCode))

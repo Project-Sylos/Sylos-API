@@ -32,6 +32,8 @@ type Options struct {
 
 func Run(ctx context.Context, opts Options) error {
 	cfg := opts.Config
+	runCtx, cancelRun := context.WithCancel(ctx)
+	defer cancelRun()
 
 	log := logger.New(cfg.Environment)
 	log.Info().Msg("starting Sylos API server")
@@ -127,6 +129,10 @@ func Run(ctx context.Context, opts Options) error {
 		Middleware:  apiMiddleware,
 		DataDir:     cfg.Runtime.DataDir,
 		UserStore:   userStore,
+		RequestShutdown: func() {
+			log.Info().Msg("API shutdown requested via logout")
+			cancelRun()
+		},
 	})
 
 	if opts.StaticHandler != nil {
@@ -149,7 +155,7 @@ func Run(ctx context.Context, opts Options) error {
 	select {
 	case err := <-errCh:
 		return fmt.Errorf("server exited with error: %w", err)
-	case <-ctx.Done():
+	case <-runCtx.Done():
 		log.Info().Msg("shutdown signal received")
 	}
 
